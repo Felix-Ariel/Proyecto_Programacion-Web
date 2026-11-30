@@ -1,0 +1,9 @@
+# Bloquea el acceso web a archivos sensibles (Apache / XAMPP / hosting compartido)
+Options -Indexes
+<FilesMatch "\.(sqlite|sql|md|py|log)$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(config|src|includes|database|python|docs)(/|$) - [F,L]
+</IfModule>
